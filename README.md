@@ -27,7 +27,7 @@ wokwi-cli . --timeout 20000 --serial-log-file serial.log
 ## 交付包
 
 - `DELIVERY.md`：目录结构、快速开始、验证状态与 Wokwi 限制。
-- `docs/`：按学校复核意见修订的两份清单（原目录只读，使用时复制）。
+- 复核版 xlsx 只保存在本地 `docs/`，**不纳入 Git 仓库或交付压缩包**；需要时单独发送。
 - `package.sh`：重新打包，自动排除 `.pio/`、`__pycache__/`、`*.vcd`、`serial.log`、`firmware.bin/elf/map`。
 - 交付包根目录不含 PlatformIO 工程；开发工作区根目录的原始工程可忽略，`demos/demo-02-blink` 是最小起点。
 
@@ -58,7 +58,7 @@ wokwi-cli . --timeout 20000 --serial-log-file serial.log
 | 22 | `demos/demo-22-reset` | 22 | RCC->CSR 复位源、参数 CRC、WWDG | ✅ |
 | 23 | `demos/demo-23-layered` | 23 | app / bsp / HAL 分层工程 | ✅ |
 | 24 | `demos/demo-24-ci` | 24 | build/sim 脚本、GitHub Actions、wokwi-cli | ✅ |
-| 25 | `demos/demo-25-git` | 25 | .gitignore、README、提交规范模板 | ✅ |
+| 25 | `demos/demo-25-git` | 25 | 实际 Git 历史、`.gitignore`、检查脚本 | ✅ |
 | 26a | `demos/demo-26a-daq` | 26 | 串口命令行数据采集器（裸机；FreeRTOS 参考） | ✅ |
 | 26b | `demos/demo-26b-motor` | 26 | 步进电机梯形加减速（裸机；FreeRTOS 参考） | ✅ |
 | 26c | `demos/demo-26c-freq` | 26 | GPIO 边沿轮询 + TIM2 计数频率计（裸机；FreeRTOS 参考） | ✅ |

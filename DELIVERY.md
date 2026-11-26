@@ -13,7 +13,6 @@
 │   ├── demo-02-blink/
 │   ├── ...
 │   └── demo-28-recovery/
-├── docs/            # 按学校复核意见修订的两份清单
 │   ├── ...（Wokwi 仿真版）.xlsx
 │   ├── ...（STM32F103C8T6 实物版）.xlsx
 │   └── README.md
@@ -57,7 +56,6 @@ for d in demos/demo-*; do pio run -d "$d" || exit 1; done
 - `demo-26c`：实测 `g_edges=5707`、`g_freq=499`（PA6→PA0，500 Hz 方波）。
 - `demo-26b`：PA1 按键 `move 400 / move -200 / stop` 已验证可用。
 - `demo-16`：帧生成器输出 300 帧，解析 `frames_ok=300 crc_err=0 frame_err=0 lost=0`。
-- `docs`：LibreOffice 可打开，冻结窗格 C4，样式属性 0 差异，9 条必须改全部通过。
 - 其余 demo 编译通过；Wokwi 行为仍需按各自 README 的验收现象实测。
 
 ## 重要限制
@@ -73,10 +71,10 @@ Wokwi Blue Pill 对 NVIC/TIM 中断投递和 FreeRTOS 的 SVC/PSP 支持不完�
 
 ## 清单替换
 
-原目录 `/home/wxd/data/嵌入式系统能力自查` 在当前构建环境是只读的。交付包内是修订版，使用时复制：
+复核版 xlsx 只保存在本地 `docs/`，不纳入 Git 或交付压缩包。原目录 `/home/wxd/data/嵌入式系统能力自查` 是只读的；需要归档时把本地 `docs/*.xlsx` 单独复制过去。
 
 ```bash
-cp docs/*.xlsx "/目标目录/"
+# 复核版 xlsx 在本地 docs/，不随仓库/压缩包提供；需要时单独复制到目标目录
 ```
 
 仿真版说明表 B12/B22 已说明 Wokwi 兜底口径。旧 `plan.md` 是历史草稿，不作为验收依据。

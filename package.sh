@@ -9,6 +9,7 @@ zip -r "$OUT" . \
   -x '.pio/*' \
   -x '*/.pio/*' \
   -x 'dist/*' \
+  -x 'docs/*' \
   -x '*.zip' \
   -x '*__pycache__*' \
   -x '*.pyc' \
