@@ -27,7 +27,7 @@ wokwi-cli . --timeout 20000 --serial-log-file serial.log
 ## 交付包
 
 - `DELIVERY.md`：目录结构、快速开始、验证状态与 Wokwi 限制。
-- `reviewed-xlsx/`：按学校复核意见修订的两份清单（原目录只读，使用时复制）。
+- `docs/`：按学校复核意见修订的两份清单（原目录只读，使用时复制）。
 - `package.sh`：重新打包，自动排除 `.pio/`、`__pycache__/`、`*.vcd`、`serial.log`、`firmware.bin/elf/map`。
 - 交付包根目录不含 PlatformIO 工程；开发工作区根目录的原始工程可忽略，`demos/demo-02-blink` 是最小起点。
 

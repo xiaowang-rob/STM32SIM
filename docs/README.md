@@ -6,9 +6,9 @@
 
 ```bash
 cd "/home/wxd/data/STM32 Demo"
-cp "reviewed-xlsx/《嵌入式系统》课程能力自查清单-按Python版排版（Wokwi 仿真版）（请王伟复核）.xlsx" \
+cp "docs/《嵌入式系统》课程能力自查清单-按Python版排版（Wokwi 仿真版）（请王伟复核）.xlsx" \
    "/home/wxd/data/嵌入式系统能力自查/"
-cp "reviewed-xlsx/《嵌入式系统》课程能力自查清单-按Python版排版（STM32F103C8T6 实物版）（请王伟复核）.xlsx" \
+cp "docs/《嵌入式系统》课程能力自查清单-按Python版排版（STM32F103C8T6 实物版）（请王伟复核）.xlsx" \
    "/home/wxd/data/嵌入式系统能力自查/"
 ```
 

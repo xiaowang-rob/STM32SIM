@@ -22,7 +22,6 @@ __pycache__/
 .agents/
 
 # Local documents and delivery artifacts
-docs/
 dist/
 *.zip
 .~lock*
