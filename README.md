@@ -1,6 +1,6 @@
 # 嵌入式系统 · PlatformIO + Wokwi 仿真 demo
 
-本仓库是《嵌入式系统》能力自查清单（Wokwi 仿真版）的配套 demo。当前能力要求与验收口径以 `/home/wxd/data/嵌入式系统能力自查/` 下的**复核版 xlsx**为准；旧的 `plan.md` 仅作历史草稿，不再作为实现或验收依据。
+本仓库是《嵌入式系统》能力自查的 **28 个 Wokwi 仿真 demo**，按核验编号组织。学生先看自查表中要做的核验项，再从下面的索引找到对应 demo，按 demo 的 README 完成编译、仿真、观察现象并留证据。
 
 每个 `demos/demo-NN-*` 都是可以独立打开、编译、仿真的 PlatformIO 工程。
 
@@ -24,12 +24,16 @@ wokwi-cli . --timeout 20000 --serial-log-file serial.log
 公共约定：目标板 `bluepill_f103c8`，框架 `stm32cube`，系统时钟默认 HSI 8 MHz（demo-21 对比 72 MHz）。
 引脚约定见每个 demo 的 README；所有 `diagram.json` 已预先连线，打开即可仿真。
 
-## 交付包
+## 学生使用方式
 
-- `DELIVERY.md`：目录结构、快速开始、验证状态与 Wokwi 限制。
-- 复核版 xlsx 只保存在本地 `docs/`，**不纳入 Git 仓库或交付压缩包**；需要时单独发送。
-- `package.sh`：重新打包，自动排除 `.pio/`、`__pycache__/`、`*.vcd`、`serial.log`、`firmware.bin/elf/map`。
-- 交付包根目录不含 PlatformIO 工程；开发工作区根目录的原始工程可忽略，`demos/demo-02-blink` 是最小起点。
+1. 在自查表里选定核验项，按下面的索引进入对应的 `demos/demo-NN-*`。
+2. 读该 demo 的 `README.md`：目标、接线、编译、仿真步骤、验收现象。
+3. 在 VS Code 中**打开该 demo 目录**（不是仓库根目录），执行 `pio run`，再 `F1` → `Wokwi: Start Simulator`。
+4. 记录证据：串口日志、逻辑分析仪截图、GDB Watch、`git log` 等，填回自查表。
+
+更完整的操作说明、证据要求和常见问题见 [`STUDENT_GUIDE.md`](STUDENT_GUIDE.md)。
+
+> 能力自查表由课程另行发放，不在本仓库内；仓库只提供可运行的 demo 与复现说明。
 
 ## demo 索引
 
