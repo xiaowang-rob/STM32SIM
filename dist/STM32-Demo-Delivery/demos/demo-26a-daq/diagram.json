@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "author": "嵌入式系统课程",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-stm32-bluepill",
+      "id": "stm32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -60,
+      "left": 480,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 30,
+      "left": 480,
+      "attrs": {
+        "color": "green",
+        "label": "CMD",
+        "key": "b"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "stm32:A0",
+      "pot1:SIG",
+      "green",
+      []
+    ],
+    [
+      "stm32:3V3.2",
+      "pot1:VCC",
+      "red",
+      []
+    ],
+    [
+      "stm32:GND.2",
+      "pot1:GND",
+      "black",
+      []
+    ],
+    [
+      "stm32:A9",
+      "$serialMonitor:RX",
+      "green",
+      []
+    ],
+    [
+      "stm32:A10",
+      "$serialMonitor:TX",
+      "green",
+      []
+    ],
+    [
+      "stm32:A1",
+      "btn1:1.l",
+      "green",
+      []
+    ],
+    [
+      "stm32:GND.1",
+      "btn1:2.l",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "terminal",
+    "newline": "lf",
+    "convertEol": true
+  }
+}

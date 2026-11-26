@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build demo-24
+        run: pio run -d demos/demo-24-ci
+
+      - name: Smoke test with Wokwi CLI
+        if: ${{ env.WOKWI_CLI_TOKEN != '' }}
+        run: |
+          curl -fsSL \
+            https://github.com/wokwi/wokwi-cli/releases/latest/download/wokwi-cli-linuxstatic-x64 \
+            -o /usr/local/bin/wokwi-cli
+          chmod +x /usr/local/bin/wokwi-cli
+          cd demos/demo-24-ci
+          wokwi-cli . --timeout 20000 --serial-log-file serial.log --expect-text "Hello"

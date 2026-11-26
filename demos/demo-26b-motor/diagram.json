@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "author": "嵌入式系统课程",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-stm32-bluepill",
+      "id": "stm32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "motor1",
+      "top": -160,
+      "left": 500,
+      "attrs": {
+        "display": "steps",
+        "arrow": "orange"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 30,
+      "left": 480,
+      "attrs": {
+        "color": "green",
+        "label": "CMD",
+        "key": "b"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "stm32:A4",
+      "motor1:A+",
+      "red",
+      []
+    ],
+    [
+      "stm32:A5",
+      "motor1:A-",
+      "black",
+      []
+    ],
+    [
+      "stm32:A6",
+      "motor1:B+",
+      "orange",
+      []
+    ],
+    [
+      "stm32:A7",
+      "motor1:B-",
+      "purple",
+      []
+    ],
+    [
+      "stm32:A9",
+      "$serialMonitor:RX",
+      "green",
+      []
+    ],
+    [
+      "stm32:A10",
+      "$serialMonitor:TX",
+      "green",
+      []
+    ],
+    [
+      "stm32:A1",
+      "btn1:1.l",
+      "green",
+      []
+    ],
+    [
+      "stm32:GND.2",
+      "btn1:2.l",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "terminal",
+    "newline": "lf",
+    "convertEol": true
+  }
+}

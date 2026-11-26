@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "author": "嵌入式系统课程",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-stm32-bluepill", "id": "stm32", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "mpu1", "top": -80, "left": 480, "attrs": { "accelX": "0", "accelY": "0", "accelZ": "1", "temperature": "24" } }
+  ],
+  "connections": [
+    [ "stm32:3V3.2", "mpu1:VCC", "red", [] ],
+    [ "stm32:GND.1", "mpu1:GND", "black", [] ],
+    [ "stm32:B6", "mpu1:SCL", "blue", [] ],
+    [ "stm32:B7", "mpu1:SDA", "green", [] ],
+    [ "stm32:A9", "$serialMonitor:RX", "green", [] ],
+    [ "stm32:A10", "$serialMonitor:TX", "green", [] ]
+  ],
+  "serialMonitor": { "display": "terminal", "newline": "lf", "convertEol": true }
+}

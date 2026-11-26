@@ -1,0 +1,12 @@
+{
+  "name": "freertos",
+  "version": "11.3.3",
+  "description": "FreeRTOS-Kernel V11.3.3, Cortex-M3 GCC port, heap_4",
+  "build": {
+    "includeDir": "include",
+    "srcFilter": [
+      "+<*.c>",
+      "+<portable/GCC/ARM_CM3/port.c>"
+    ]
+  }
+}
